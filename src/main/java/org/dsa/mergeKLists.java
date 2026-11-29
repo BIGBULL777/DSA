@@ -20,9 +20,12 @@ public class mergeKLists {
         ListNode dummyHead = new ListNode(-1);
 
         //define a min heap that takes the listNode
-        PriorityQueue<ListNode> minHeap = new PriorityQueue<>();
+        PriorityQueue<ListNode> minHeap =
+                new PriorityQueue<>(
+                        (a, b) -> Integer.compare(a.val, b.val)
+                );
         for (ListNode node : lists) {
-            if (node.next != null) {
+            if (node != null) {
                 minHeap.add(node);
             }
         }
