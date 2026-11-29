@@ -41,45 +41,4 @@ public class CoinChange {
         }
         return -1;
     }
-    public int coinChange2(int[] coins, int amount) {
-
-        Queue<Integer> queue = new ArrayDeque<>();
-
-        boolean[] visited = new boolean[amount + 1];
-
-        queue.offer(amount);
-        visited[amount] = true;
-
-        int operations = 0;
-
-        while (!queue.isEmpty()) {
-
-            int size = queue.size();
-
-            for (int i = 0; i < size; i++) {
-
-                int current = queue.poll();
-
-                if (current == 0) {
-                    return operations;
-                }
-
-                for (int coin : coins) {
-
-                    int next = current - coin;
-
-                    if (next >= 0 && !visited[next]) {
-
-                        queue.offer(next);
-
-                        visited[next] = true;
-                    }
-                }
-            }
-
-            operations++;
-        }
-
-        return -1;
-    }
 }
